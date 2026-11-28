@@ -548,6 +548,38 @@ footer .bottom{border-top-color:var(--line)}
 .wa-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--leaf);text-decoration:none;border-radius:999px;padding:9px 14px}
 .wa-link:hover{background:var(--leaf-deep)}
 footer a.wa{text-decoration:underline}
+
+/* WhatsApp chat helper */
+.totop{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.wa-fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:60px;height:60px;border-radius:50%;border:0;background:#25d366;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px -8px rgba(0,0,0,.45);transition:transform .2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:32px;height:32px}
+.wa-fab .wa-hint{position:absolute;right:72px;white-space:nowrap;background:#fff;color:var(--fg);font:600 13px/1 var(--display);padding:10px 14px;border-radius:999px;box-shadow:var(--shadow);pointer-events:none}
+@media (max-width:600px){.wa-fab .wa-hint{display:none}}
+.wa-panel{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:55;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 190px));display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 24px 60px -18px rgba(0,0,0,.45);overflow:hidden;border:1px solid var(--line)}
+.wa-panel[hidden]{display:none!important}
+.wa-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#075e54;color:#fff}
+.wa-head .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
+.wa-head .av img{width:34px;height:auto}
+.wa-head b{display:block;font:700 15px/1.2 var(--display)}
+.wa-head small{display:block;font-size:12px;opacity:.85}
+.wa-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:4px 6px}
+.wa-body{flex:1;overflow-y:auto;padding:14px;background:#ece5dd;display:flex;flex-direction:column;gap:8px}
+.wa-msg{max-width:86%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
+.wa-msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.wa-msg.me{background:#dcf8c6;align-self:flex-end;border-top-right-radius:4px}
+.wa-opts{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%}
+.wa-opts button{background:#fff;border:1.5px solid #25d366;color:#075e54;border-radius:999px;padding:7px 12px;font:600 13px/1.2 var(--display);cursor:pointer}
+.wa-opts button:hover{background:#25d366;color:#fff}
+.wa-send{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:11px 16px;font:700 14px/1 var(--display)}
+.wa-send:hover{background:#1ebe5b}
+.wa-foot{display:flex;gap:8px;padding:10px;background:#f6f6f6;border-top:1px solid #e3e3e3}
+.wa-foot input{flex:1;min-width:0;border:1px solid #d6d6d6;border-radius:999px;padding:10px 14px;font:inherit;font-size:14px}
+.wa-foot input:focus{outline:2px solid #25d366;outline-offset:0;border-color:#25d366}
+.wa-foot button{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:#075e54;color:#fff;display:grid;place-items:center;cursor:pointer}
+.wa-foot button svg{width:18px;height:18px}
+.wa-foot[hidden]{display:none!important}
+.wa-skip{background:transparent;border:0;color:#075e54;font:600 12px/1 var(--display);text-decoration:underline;cursor:pointer;align-self:flex-start;padding:2px 0}
 </style>
 </head>
 <body>
@@ -1242,6 +1274,14 @@ footer a.wa{text-decoration:underline}
   <div class="bottom"><div class="wrap"><span>© <span id="yr">2026</span> Touchingz Food Pvt. Ltd. All rights reserved.</span><span>ISO 9001:2015 certified · HACCP-aligned · FSSAI-guided</span></div></div>
 </footer>
 
+
+<button class="wa-fab" id="waFab" type="button" aria-label="Chat with Touchingz on WhatsApp" aria-expanded="false" aria-controls="waPanel"><span class="wa-hint" id="waHint">Chat with us</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></svg></button>
+<div class="wa-panel" id="waPanel" role="dialog" aria-label="Chat with Touchingz on WhatsApp" hidden>
+  <div class="wa-head"><span class="av"><img data-img="wordmark.png" alt=""></span><div><b>Touchingz Food</b><small>Usually replies on WhatsApp</small></div><button type="button" id="waClose" aria-label="Close chat">&times;</button></div>
+  <div class="wa-body" id="waBody" aria-live="polite"></div>
+  <form class="wa-foot" id="waFoot" hidden><input id="waInput" autocomplete="off" aria-label="Your answer"><button type="submit" aria-label="Send answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
+</div>
+
 <button class="totop" id="totop" aria-label="Back to top"><svg class="ico"><use href="#i-up"/></svg></button>
 
 <script>
@@ -1347,6 +1387,63 @@ document.querySelectorAll("[data-bg]").forEach(function(e){e.style.backgroundIma
   });
   document.getElementById('again').addEventListener('click',function(){form.reset();body.hidden=false;done.hidden=true});
   document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  // WhatsApp chat helper: asks a few questions, then opens WhatsApp with the enquiry ready to send.
+  var WA_NUMBER='917760671010';
+  var fab=document.getElementById('waFab'),panel=document.getElementById('waPanel'),body=document.getElementById('waBody'),
+      foot=document.getElementById('waFoot'),input=document.getElementById('waInput'),hint=document.getElementById('waHint');
+  if(!fab)return;
+  var steps=[
+    {key:'need',q:'Hi! Welcome to Touchingz Food. What can we help you with?',opts:['Café supply','Office / corporate order','Event or party order','Restaurant & bar appetizers','Frozen range','Sample tasting','Something else']},
+    {key:'name',q:'Great. What is your name?',text:'Your name'},
+    {key:'company',q:'Which company, café or outlet is this for?',text:'Company or outlet',skip:true},
+    {key:'qty',q:'Roughly how much do you need?',opts:['Under 50 portions','50 to 200 portions','200 to 500 portions','500+ portions','Not sure yet']},
+    {key:'area',q:'Where should we deliver? (area and city)',text:'e.g. Kothanur, Bangalore'},
+    {key:'note',q:'Anything else we should know? Items, date, dietary needs…',text:'Your message',skip:true}
+  ];
+  var ans={},i=0,started=false;
+  function add(cls,txt){var d=document.createElement('div');d.className='wa-msg '+cls;d.textContent=txt;body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
+  function clearOpts(){[].slice.call(body.querySelectorAll('.wa-opts,.wa-skip')).forEach(function(e){e.remove()})}
+  function answer(v){clearOpts();if(v)add('me',v);ans[steps[i].key]=v||'';i++;foot.hidden=true;setTimeout(ask,350)}
+  function ask(){
+    if(i>=steps.length)return finish();
+    var s=steps[i];add('bot',s.q);
+    if(s.opts){
+      var w=document.createElement('div');w.className='wa-opts';
+      s.opts.forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',function(){answer(o)});w.appendChild(b)});
+      body.appendChild(w);var first=w.querySelector('button');if(first)first.focus();
+    }else{
+      foot.hidden=false;input.value='';input.placeholder=s.text;input.focus();
+      if(s.skip){var k=document.createElement('button');k.type='button';k.className='wa-skip';k.textContent='Skip';k.addEventListener('click',function(){answer('')});body.appendChild(k)}
+    }
+    body.scrollTop=body.scrollHeight;
+  }
+  function finish(){
+    var lines=['Hello Touchingz, I have an enquiry from your website.','','Looking for: '+ans.need,'Name: '+ans.name];
+    if(ans.company)lines.push('Company / outlet: '+ans.company);
+    lines.push('Quantity: '+ans.qty,'Delivery area: '+ans.area);
+    if(ans.note)lines.push('Message: '+ans.note);
+    var msg=lines.join('\n');
+    add('bot','Thanks, '+(ans.name||'').split(' ')[0]+'! Here is your enquiry:');
+    add('bot',msg.split('\n').slice(2).join('\n'));
+    add('bot','Tap the button below to send it to our team on WhatsApp.');
+    var a=document.createElement('a');a.className='wa-send';a.target='_blank';a.rel='noopener';
+    a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
+    a.innerHTML='Send on WhatsApp';body.appendChild(a);
+    var r=document.createElement('button');r.type='button';r.className='wa-skip';r.textContent='Start again';
+    r.addEventListener('click',function(){body.innerHTML='';ans={};i=0;ask()});body.appendChild(r);
+    body.scrollTop=body.scrollHeight;a.focus();
+  }
+  foot.addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v){input.focus();return}answer(v)});
+  function open(o){panel.hidden=!o;fab.setAttribute('aria-expanded',o);if(hint)hint.hidden=true;if(o&&!started){started=true;ask()}else if(o){var f=panel.querySelector('.wa-opts button,#waInput:not([hidden])');if(f&&!foot.hidden)input.focus()}if(!o)fab.focus()}
+  fab.addEventListener('click',function(){open(panel.hidden)});
+  document.getElementById('waClose').addEventListener('click',function(){open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false)});
+  setTimeout(function(){if(hint)hint.hidden=true},9000);
 })();
 </script>
 
