@@ -558,6 +558,14 @@ footer a.wa{text-decoration:underline}
 .field textarea{padding:13px 15px;display:block;margin:0}
 .field .err:empty{display:none}
 .field label{min-height:16px}
+/* Safari / WebKit: native controls ignore height and padding unless fully reset */
+.field input,.field select,.field textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;border-radius:12px;box-shadow:none;background-clip:padding-box;font-size:16px;font-family:var(--body);color:var(--fg)}
+.field input,.field select{min-height:52px;max-height:52px}
+.field input[type=date]{display:block;width:100%;line-height:50px;padding-top:0;padding-bottom:0}
+.field input[type=date]::-webkit-date-and-time-value{min-height:50px;line-height:50px;text-align:left}
+.field input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
+.field select{line-height:50px}
+.field input::placeholder,.field textarea::placeholder{color:#8a978f;opacity:1}
 
 /* WhatsApp chat helper */
 .totop{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
